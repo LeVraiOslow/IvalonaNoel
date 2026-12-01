@@ -181,7 +181,8 @@ public final class CalendrierManager {
         Integer jour = menu.slotVersJour.get(slot);
         if (jour == null) return;
 
-        if (config().getBoolean("clic-droit-uniquement", true) && !type.isRightClick()) {
+        // Ouverture des cases au clic gauche (l'ancienne option clic-droit-uniquement est ignorée)
+        if (config().getBoolean("clic-gauche-uniquement", true) && !type.isLeftClick()) {
             return;
         }
 

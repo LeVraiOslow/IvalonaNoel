@@ -36,8 +36,8 @@ calendrier:
   mois: 12
   # TEST UNIQUEMENT : force le jour actuel (ex : 5 = on fait comme si on était le 5 du mois). 0 = désactivé
   jour-test: 0
-  # Seul le clic droit ouvre une case
-  clic-droit-uniquement: true
+  # Seul le clic gauche ouvre une case
+  clic-gauche-uniquement: true
   # Fermer le menu après avoir récupéré une récompense
   fermer-apres-recuperation: false
 
@@ -97,7 +97,7 @@ calendrier:
           - "&fRécompense :"
           - "%recompense%"
           - ""
-          - "&a&l➜ Clic droit pour ouvrir !"
+          - "&a&l➜ Clic gauche pour ouvrir !"
       # Case déjà récupérée
       recupere:
         materiau: "LIME_STAINED_GLASS_PANE"
@@ -291,7 +291,7 @@ calendrier:
           - "&fRécompense :"
           - "%recompense%"
           - ""
-          - "&a&l➜ Clic droit pour ouvrir !"
+          - "&a&l➜ Clic gauche pour ouvrir !"
 
 # ════════════════════════════════════════════════════════════════════
 #  Chasse aux cadeaux (têtes)
