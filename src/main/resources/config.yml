@@ -16,6 +16,7 @@
 #   item-model: ""                   → ex : "nexo:cadeau" (1.21.4+), vide = aucun
 #   brillant: false                  → effet enchanté
 #   cacher-attributs: true
+#   cacher-bulle: true               → pas de bulle au survol (automatique pour nexo:air sans nom ni description)
 #
 # ─── Format des récompenses (listes "recompenses") ────────────────────
 #   "eco give %player% 100"              → commande console (par défaut)
@@ -127,7 +128,7 @@ calendrier:
           - "&7Cette case se débloquera le &f%jour% décembre &7à &f00:00&7."
 
   # Les 24 cases.
-  #   slot : emplacement dans le menu (0 = en haut à gauche)
+  #   slot : emplacement dans le menu (0 = en haut à gauche), ou plusieurs : [2, 3] ou ["2-4", 11]
   #   description : lignes qui remplacent "%recompense%" dans la description de l'item
   #   recompenses : actions exécutées quand le joueur ouvre la case
   #   Optionnel : disponible / recupere / rate / verrouille pour changer l'apparence d'UNE case

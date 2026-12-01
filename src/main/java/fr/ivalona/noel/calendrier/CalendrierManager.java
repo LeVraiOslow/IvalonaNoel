@@ -145,8 +145,10 @@ public final class CalendrierManager {
             }
             ConfigurationSection j = jours.getConfigurationSection(cle);
             if (j == null) continue;
-            int slot = j.getInt("slot", -1);
-            if (slot < 0 || slot >= taille) continue;
+            // slot : 10   ou   slot: [2, 3]   ou   slot: ["2-4", 11]
+            List<Integer> slotsJour = slots(j.get(j.contains("slots") ? "slots" : "slot"));
+            slotsJour.removeIf(sl -> sl < 0 || sl >= taille);
+            if (slotsJour.isEmpty()) continue;
 
             Etat etat = etat(joueur, jour);
             ConfigurationSection apparence = j.getConfigurationSection(etat.cle);
@@ -156,9 +158,12 @@ public final class CalendrierManager {
             Map<String, String> vars = new HashMap<>(varsBase);
             vars.put("%jour%", String.valueOf(jour));
             List<String> description = j.getStringList("description");
-            inv.setItem(slot, Items.depuisConfig(apparence, vars, description));
-            menu.slotVersJour.put(slot, jour);
-            menu.slotVersActions.remove(slot);
+            ItemStack item = Items.depuisConfig(apparence, vars, description);
+            for (int slot : slotsJour) {
+                inv.setItem(slot, item.clone());
+                menu.slotVersJour.put(slot, jour);
+                menu.slotVersActions.remove(slot);
+            }
         }
     }
 

@@ -59,6 +59,9 @@ public final class Items {
             return item;
         }
 
+        String nomBrut = s.contains("nom") ? Texte.remplacer(s.getString("nom"), remplacements) : null;
+        boolean descriptionVide = true;
+
         if (s.contains("nom")) {
             meta.displayName(Texte.item(Texte.remplacer(s.getString("nom"), remplacements)));
         }
@@ -77,6 +80,12 @@ public final class Items {
                 lignes.add(Texte.remplacer(ligne, remplacements));
             }
             meta.lore(Texte.items(lignes));
+            for (String l : lignes) {
+                if (!sansCouleur(l).isEmpty()) {
+                    descriptionVide = false;
+                    break;
+                }
+            }
         }
 
         int cmd = s.getInt("custom-model-data", 0);
@@ -100,8 +109,35 @@ public final class Items {
             meta.addItemFlags(ItemFlag.values());
         }
 
+        // Bulle de description (tooltip) :
+        //  - "cacher-bulle: true/false" dans l'item pour choisir soi-même
+        //  - sinon cachée automatiquement pour les items nexo:air sans nom ni description (décorations)
+        boolean cacherBulle;
+        if (s.contains("cacher-bulle")) {
+            cacherBulle = s.getBoolean("cacher-bulle");
+        } else {
+            boolean nomVide = nomBrut == null || sansCouleur(nomBrut).isEmpty();
+            cacherBulle = materiau != null && materiau.trim().equalsIgnoreCase("nexo:air") && nomVide && descriptionVide;
+        }
+        if (cacherBulle) {
+            cacherBulle(meta);
+        }
+
         item.setItemMeta(meta);
         return item;
+    }
+
+    @SuppressWarnings("deprecation")
+    private static void cacherBulle(ItemMeta meta) {
+        meta.setHideTooltip(true);
+    }
+
+    /** Texte sans codes couleur (&c, &#FFFFFF, §c) ni espaces. */
+    private static String sansCouleur(String texte) {
+        if (texte == null) return "";
+        return texte.replaceAll("(?i)[&§]#[0-9a-f]{6}", "")
+                .replaceAll("(?i)[&§][0-9a-fk-orx]", "")
+                .trim();
     }
 
     @SuppressWarnings("deprecation")
