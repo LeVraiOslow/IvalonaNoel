@@ -1,0 +1,55 @@
+# ╔══════════════════════════════════════════════════════════════════╗
+# ║                     IvalonaNoel - messages                       ║
+# ╚══════════════════════════════════════════════════════════════════╝
+# Couleurs : &c, &b, &l... et hexadécimal &#FF5555
+# %prefixe% est remplacé par le préfixe ci-dessous.
+# Un message vide ("") n'est pas envoyé. Un message peut être une liste de lignes.
+# Après modification : /noel reload (en jeu ou dans la console)
+
+prefixe: "&c&lNoël &8» "
+
+general:
+  pas-la-permission: "%prefixe%&cTu n'as pas la permission."
+  joueur-uniquement: "%prefixe%&cCette commande doit être faite en jeu."
+  joueur-introuvable: "%prefixe%&cJoueur &f%joueur% &cintrouvable."
+  aide-joueur:
+    - "&c&lNoël &8- &7Commandes"
+    - "&f/calendrier &8» &7Ouvrir le calendrier de l'Avent"
+    - "&f/noel progression &8» &7Voir les cadeaux trouvés"
+
+calendrier:
+  recompense-recuperee: "%prefixe%&aTu as ouvert la case du &f%jour% décembre &a!"
+  deja-recupere: "%prefixe%&cTu as déjà ouvert la case du &f%jour% décembre&c."
+  case-ratee: "%prefixe%&cTrop tard ! La case du &f%jour% décembre &cne peut plus être ouverte."
+  case-verrouillee: "%prefixe%&7Patience ! Cette case s'ouvrira le &f%jour% décembre &7à &f00:00&7."
+  # Envoyé à tout le serveur à 00:00 quand une nouvelle case se débloque ("" pour désactiver)
+  nouvelle-case: "%prefixe%&aLa case du &f%jour% décembre &adu calendrier de l'Avent est disponible ! &7(&f/calendrier&7)"
+
+tetes:
+  # Variables : %trouvees% %total% %restantes% %id%
+  trouvee: "%prefixe%&aTu as trouvé un cadeau ! &7(&e%trouvees%&7/&e%total%&7) &7Il t'en reste &c%restantes%&7."
+  deja-trouvee: "%prefixe%&cTu as déjà trouvé ce cadeau ! &7(&e%trouvees%&7/&e%total%&7) &7Il t'en reste &c%restantes%&7."
+  trouvee-derniere: "%prefixe%&a&lTu as trouvé tous les cadeaux ! &7(&e%trouvees%&7/&e%total%&7)"
+  recompense-finale: "%prefixe%&6Tu as reçu ta &lrécompense finale &6!"
+  progression: "%prefixe%&f%joueur% &7a trouvé &e%trouvees%&7/&e%total% &7cadeaux. &7Restants : &c%restantes%"
+
+admin:
+  aide:
+    - "&c&lIvalonaNoel &8- &7Commandes admin"
+    - "&f/calendrier &8» &7Ouvrir le calendrier"
+    - "&f/noel give [joueur] [quantité] &8» &7Donner une tête cadeau"
+    - "&f/noel liste &8» &7Liste des têtes posées"
+    - "&f/noel tp <id> &8» &7Se téléporter à une tête"
+    - "&f/noel supprimer <id> &8» &7Retirer une tête de la chasse"
+    - "&f/noel progression [joueur] &8» &7Voir la progression d'un joueur"
+    - "&f/noel reset <joueur|*> <calendrier|tetes|tout> &8» &7Réinitialiser"
+    - "&f/noel reload &8» &7Recharger la configuration"
+  tete-donnee: "%prefixe%&aTête cadeau donnée à &f%joueur% &7(x%quantite%)&a."
+  tete-posee: "%prefixe%&aTête cadeau &f#%id% &aenregistrée ! &7(%total% au total)"
+  tete-supprimee: "%prefixe%&cTête cadeau &f#%id% &cretirée de la chasse."
+  tete-introuvable: "%prefixe%&cAucune tête cadeau avec l'id &f%id%&c."
+  casser-accroupi: "%prefixe%&7Accroupis-toi pour casser la tête cadeau &f#%id%&7."
+  liste-entete: "%prefixe%&fTêtes cadeaux posées : &e%total%"
+  liste-ligne: "&8- &f#%id% &7%monde% &f%x% %y% %z%"
+  reset: "%prefixe%&aDonnées &f%type% &aréinitialisées pour &f%joueur%&a."
+  recharge: "%prefixe%&aConfiguration rechargée."

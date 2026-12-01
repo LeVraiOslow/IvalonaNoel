@@ -1,0 +1,30 @@
+name: IvalonaNoel
+version: '${version}'
+main: fr.ivalona.noel.IvalonaNoel
+api-version: '26.1'
+author: Mathis Pinot
+description: Calendrier de l'Avent et chasse aux cadeaux de Noël pour Ivalona
+softdepend: [Nexo, PlaceholderAPI]
+
+commands:
+  calendrier:
+    description: Ouvre le calendrier de l'Avent
+    usage: /calendrier
+    aliases: [avent]
+  noel:
+    description: Commandes d'administration de Noël
+    usage: /noel <give|liste|supprimer|tp|progression|reset|reload>
+
+permissions:
+  ivalonanoel.calendrier:
+    description: Ouvrir le calendrier de l'Avent
+    default: true
+  ivalonanoel.tetes:
+    description: Récupérer les têtes cadeaux
+    default: true
+  ivalonanoel.progression:
+    description: Voir sa progression dans la chasse aux cadeaux (/noel progression)
+    default: true
+  ivalonanoel.admin:
+    description: Commandes d'administration (give, liste, supprimer, reset, reload) et poser/casser les têtes
+    default: op

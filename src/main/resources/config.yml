@@ -1,0 +1,326 @@
+# ╔══════════════════════════════════════════════════════════════════╗
+# ║                     IvalonaNoel - configuration                  ║
+# ╚══════════════════════════════════════════════════════════════════╝
+#
+# Couleurs : &c, &b, &l... et hexadécimal &#FF5555
+# Nexo : glyphes dans les titres/noms (<glyph:monmenu>, <shift:-8>) et items "nexo:monitem"
+#
+# ─── Format d'un item (utilisé partout) ───────────────────────────────
+#   materiau: "CHEST"                → item Minecraft
+#   materiau: "nexo:monitem"         → item Nexo
+#   materiau: "tete:<texture>"       → tête custom (valeur base64, hash ou URL textures.minecraft.net)
+#   quantite: 1                      → peut valoir "%jour%" dans le calendrier
+#   nom: "&cMon item"
+#   description: [ ... ]             → la ligne "%recompense%" est remplacée par la description de la case
+#   custom-model-data: 0             → 0 = aucun
+#   item-model: ""                   → ex : "nexo:cadeau" (1.21.4+), vide = aucun
+#   brillant: false                  → effet enchanté
+#   cacher-attributs: true
+#
+# ─── Format des récompenses (listes "recompenses") ────────────────────
+#   "eco give %player% 100"              → commande console (par défaut)
+#   "[console] eco give %player% 100"    → commande console
+#   "[joueur] spawn"                     → commande exécutée par le joueur
+#   "[message] &aBravo !"                → message au joueur
+#   "[broadcast] &e%player% a gagné !"   → message à tout le serveur
+#   "[actionbar] &aBravo !"
+#   "[titre] &cTitre;&fSous-titre"
+#   "[son] entity.player.levelup;1;1"    → son;volume;pitch
+#   Variables : %player% / %joueur%, %jour% (calendrier), %trouvees% %total% %restantes% %id% (têtes)
+#   PlaceholderAPI est supporté s'il est installé.
+
+calendrier:
+  # Fuseau horaire utilisé pour débloquer les cases à 00:00
+  fuseau-horaire: "Europe/Paris"
+  # Mois du calendrier (12 = décembre)
+  mois: 12
+  # TEST UNIQUEMENT : force le jour actuel (ex : 5 = on fait comme si on était le 5 du mois). 0 = désactivé
+  jour-test: 0
+  # Seul le clic droit ouvre une case
+  clic-droit-uniquement: true
+  # Fermer le menu après avoir récupéré une récompense
+  fermer-apres-recuperation: false
+
+  sons:
+    recuperation: "entity.player.levelup;1;1.2"
+    refus: "entity.villager.no;1;1"
+
+  menu:
+    # Exemple avec un menu Nexo : "&f<shift:-8><glyph:monmenu>"
+    titre: "&c&l✦ &2&lCalendrier de l'Avent &c&l✦"
+    # Nombre de lignes (1 à 6)
+    lignes: 6
+
+    # Décorations et boutons. Ils sont posés dans l'ordre (les suivants remplacent les précédents),
+    # puis les cases du calendrier sont posées par-dessus.
+    # slots : liste de numéros et/ou d'intervalles ("0-8")
+    # actions : mêmes formats que les récompenses + "[fermer]" pour fermer le menu
+    elements:
+      fond:
+        slots: ["0-53"]
+        item:
+          materiau: "BLACK_STAINED_GLASS_PANE"
+          nom: " "
+        actions: []
+      bordure-rouge:
+        slots: [0, 2, 4, 6, 8, 45, 47, 51, 53]
+        item:
+          materiau: "RED_STAINED_GLASS_PANE"
+          nom: " "
+        actions: []
+      bordure-verte:
+        slots: [1, 3, 5, 7, 46, 48, 50, 52]
+        item:
+          materiau: "LIME_STAINED_GLASS_PANE"
+          nom: " "
+        actions: []
+      fermer:
+        slots: [49]
+        item:
+          materiau: "BARRIER"
+          nom: "&c&lFermer"
+          description:
+            - "&7Clique pour fermer le calendrier."
+        actions:
+          - "[fermer]"
+
+    # Apparence des cases selon leur état (%jour% = numéro de la case)
+    cases:
+      # Case du jour, pas encore récupérée
+      disponible:
+        materiau: "tete:d4b11b1d2fdd7dd8b89f6c9f732d5b7aa456a49bd156687bc8fe892b6dbfb20a"
+        quantite: "%jour%"
+        nom: "&a&lJour %jour% &7- &aDisponible !"
+        description:
+          - "&7Ta récompense du jour t'attend !"
+          - ""
+          - "&fRécompense :"
+          - "%recompense%"
+          - ""
+          - "&a&l➜ Clic droit pour ouvrir !"
+      # Case déjà récupérée
+      recupere:
+        materiau: "LIME_STAINED_GLASS_PANE"
+        quantite: "%jour%"
+        nom: "&2&lJour %jour% &7- &2Récupérée"
+        description:
+          - "&7Tu as déjà ouvert cette case."
+          - ""
+          - "&fRécompense :"
+          - "%recompense%"
+      # Case passée et non récupérée (le joueur n'était pas là ce jour-là)
+      rate:
+        materiau: "RED_STAINED_GLASS_PANE"
+        quantite: "%jour%"
+        nom: "&c&lJour %jour% &7- &cManquée"
+        description:
+          - "&7Tu n'as pas ouvert cette case à temps..."
+          - ""
+          - "&fRécompense :"
+          - "%recompense%"
+      # Case des jours à venir
+      verrouille:
+        materiau: "GRAY_STAINED_GLASS_PANE"
+        quantite: "%jour%"
+        nom: "&7&lJour %jour% &8- &7Verrouillée"
+        description:
+          - "&7Cette case se débloquera le &f%jour% décembre &7à &f00:00&7."
+
+  # Les 24 cases.
+  #   slot : emplacement dans le menu (0 = en haut à gauche)
+  #   description : lignes qui remplacent "%recompense%" dans la description de l'item
+  #   recompenses : actions exécutées quand le joueur ouvre la case
+  #   Optionnel : disponible / recupere / rate / verrouille pour changer l'apparence d'UNE case
+  jours:
+    1:
+      slot: 10
+      description:
+        - "&7• &e500 pièces"
+      recompenses:
+        - "eco give %player% 500"
+    2:
+      slot: 11
+      description:
+        - "&7• &b3 diamants"
+      recompenses:
+        - "give %player% minecraft:diamond 3"
+    3:
+      slot: 12
+      description:
+        - "&7• &e750 pièces"
+      recompenses:
+        - "eco give %player% 750"
+    4:
+      slot: 13
+      description:
+        - "&7• &a16 pommes dorées"
+      recompenses:
+        - "give %player% minecraft:golden_apple 16"
+    5:
+      slot: 14
+      description:
+        - "&7• &d2 Gems"
+      recompenses:
+        - "points give %player% 2"
+    6:
+      slot: 15
+      description:
+        - "&7• &e1 000 pièces"
+      recompenses:
+        - "eco give %player% 1000"
+    7:
+      slot: 16
+      description:
+        - "&7• &a8 émeraudes"
+      recompenses:
+        - "give %player% minecraft:emerald 8"
+    8:
+      slot: 19
+      description:
+        - "&7• &e1 250 pièces"
+      recompenses:
+        - "eco give %player% 1250"
+    9:
+      slot: 20
+      description:
+        - "&7• &b5 diamants"
+      recompenses:
+        - "give %player% minecraft:diamond 5"
+    10:
+      slot: 21
+      description:
+        - "&7• &d3 Gems"
+      recompenses:
+        - "points give %player% 3"
+    11:
+      slot: 22
+      description:
+        - "&7• &e1 500 pièces"
+      recompenses:
+        - "eco give %player% 1500"
+    12:
+      slot: 23
+      description:
+        - "&7• &a32 bouteilles d'XP"
+      recompenses:
+        - "give %player% minecraft:experience_bottle 32"
+    13:
+      slot: 24
+      description:
+        - "&7• &e1 750 pièces"
+      recompenses:
+        - "eco give %player% 1750"
+    14:
+      slot: 25
+      description:
+        - "&7• &b2 blocs de diamant"
+      recompenses:
+        - "give %player% minecraft:diamond_block 2"
+    15:
+      slot: 28
+      description:
+        - "&7• &d5 Gems"
+      recompenses:
+        - "points give %player% 5"
+    16:
+      slot: 29
+      description:
+        - "&7• &e2 000 pièces"
+      recompenses:
+        - "eco give %player% 2000"
+    17:
+      slot: 30
+      description:
+        - "&7• &a1 totem d'immortalité"
+      recompenses:
+        - "give %player% minecraft:totem_of_undying 1"
+    18:
+      slot: 31
+      description:
+        - "&7• &e2 500 pièces"
+      recompenses:
+        - "eco give %player% 2500"
+    19:
+      slot: 32
+      description:
+        - "&7• &b4 blocs de diamant"
+      recompenses:
+        - "give %player% minecraft:diamond_block 4"
+    20:
+      slot: 33
+      description:
+        - "&7• &d7 Gems"
+      recompenses:
+        - "points give %player% 7"
+    21:
+      slot: 34
+      description:
+        - "&7• &e3 000 pièces"
+      recompenses:
+        - "eco give %player% 3000"
+    22:
+      slot: 39
+      description:
+        - "&7• &a1 lingot de netherite"
+      recompenses:
+        - "give %player% minecraft:netherite_ingot 1"
+    23:
+      slot: 40
+      description:
+        - "&7• &e5 000 pièces"
+      recompenses:
+        - "eco give %player% 5000"
+    24:
+      slot: 41
+      description:
+        - "&7• &e10 000 pièces"
+        - "&7• &d15 Gems"
+      recompenses:
+        - "eco give %player% 10000"
+        - "points give %player% 15"
+        - "[broadcast] &c&lNoël &8» &f%player% &7a ouvert la &c&ldernière case &7du calendrier ! &fJoyeux Noël !"
+        - "[titre] &c&lJoyeux Noël !;&fMerci de jouer sur &bIvalona"
+      # Apparence spéciale pour la case 24 quand elle est disponible (remplace menu.cases.disponible)
+      disponible:
+        materiau: "tete:d4b11b1d2fdd7dd8b89f6c9f732d5b7aa456a49bd156687bc8fe892b6dbfb20a"
+        quantite: "%jour%"
+        nom: "&6&l★ &c&lJour %jour% &6&l★"
+        description:
+          - "&7La plus grosse case du calendrier !"
+          - ""
+          - "&fRécompense :"
+          - "%recompense%"
+          - ""
+          - "&a&l➜ Clic droit pour ouvrir !"
+
+# ════════════════════════════════════════════════════════════════════
+#  Chasse aux cadeaux (têtes)
+#  /noel give → donne la tête, pose-la (permission ivalonanoel.admin) pour l'enregistrer.
+#  Pour retirer une tête : casse-la accroupi, ou /noel supprimer <id>.
+#  Une tête peut avoir sa propre récompense : remplis "recompenses" dans tetes.yml
+#  (sinon c'est recompense-par-tete ci-dessous qui est utilisée).
+# ════════════════════════════════════════════════════════════════════
+tetes:
+  item:
+    materiau: "PLAYER_HEAD"
+    texture: "d4b11b1d2fdd7dd8b89f6c9f732d5b7aa456a49bd156687bc8fe892b6dbfb20a"
+    nom: "&c&lCadeau de Noël"
+    description:
+      - "&7Pose cette tête pour ajouter"
+      - "&7un cadeau à la chasse de Noël."
+
+  # Donnée à chaque nouvelle tête trouvée
+  recompense-par-tete:
+    - "eco give %player% 250"
+
+  # Donnée une seule fois quand le joueur a trouvé toutes les têtes
+  recompense-finale:
+    - "eco give %player% 10000"
+    - "points give %player% 10"
+    - "[broadcast] &c&lNoël &8» &f%player% &7a trouvé &atous les cadeaux &7cachés au spawn !"
+    - "[titre] &a&lBravo !;&fTu as trouvé tous les cadeaux"
+
+  sons:
+    trouvee: "entity.experience_orb.pickup;1;1"
+    deja-trouvee: "entity.villager.no;1;1"
+    finale: "ui.toast.challenge_complete;1;1"
